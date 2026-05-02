@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry Aimen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #2b2b55, #0f0f1a);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  position: relative;
+  padding: 40px 30px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(255, 105, 180, 0.2);
+  max-width: 90%;
+  z-index: 10;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff7eb3, #ff4d94);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  min-height: 60px;
+}
+
+#message.show {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.final-btn {
+  display: none;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ffd1dc, #ff7eb3);
+  color: #222;
+}
+
+/* Petals */
+.petal {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Glow */
+.glow {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: floatGlow 6s linear infinite;
+}
+
+@keyframes floatGlow {
+  0% { transform: translateY(100vh); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+  </style>
+</head>
+<body>  <!-- Optional background music (replace src with your file) -->  <audio autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/mpeg">
+  </audio>  <div class="card">
+    <h1>I'm sorry Aimen 🌸</h1>
+    <div class="subtitle">I really mean it...</div><button id="mainBtn" onclick="revealMessage()">Tap to read my heart 💌</button>
+
+<div id="message"></div>
+
+<button class="final-btn" id="forgiveBtn" onclick="forgive()">Will you forgive me? ❤️</button>
+
+  </div>  <script>
+    const text = "I know I hurt you, and I regret it deeply. You matter to me more than I can explain. I never wanted to be the reason for your pain. If I could go back, I would fix everything. I'm truly sorry, Aimen... please forgive me ❤️";
+
+    function revealMessage() {
+      const msg = document.getElementById('message');
+      const btn = document.getElementById('mainBtn');
+      msg.classList.add('show');
+
+      btn.style.display = 'none';
+
+      let i = 0;
+      msg.innerHTML = "";
+
+      const typing = setInterval(() => {
+        msg.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typing);
+          document.getElementById('forgiveBtn').style.display = 'inline-block';
+        }
+      }, 35);
+    }
+
+    function forgive() {
+      document.getElementById('message').innerHTML = "Thank you for giving me another chance ❤️";
+      document.getElementById('forgiveBtn').style.display = 'none';
+    }
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 10000);
+    }
+
+    function createGlow() {
+      const glow = document.createElement('div');
+      glow.classList.add('glow');
+      glow.style.left = Math.random() * 100 + 'vw';
+      glow.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(glow);
+
+      setTimeout(() => glow.remove(), 8000);
+    }
+
+    setInterval(createPetal, 300);
+    setInterval(createGlow, 200);
+  </script></body>
+</html>
